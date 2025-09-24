@@ -11,3 +11,4 @@ export const GameCardSkleton = () => {
     </Card>
   )
 }
+export default GameCardSkleton
