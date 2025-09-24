@@ -7,7 +7,7 @@ import { GameCardSkleton } from './GameCardSkleton';
 import GameCardContainer from './GameCardContainer';
 
 export const GameGrid = () => {
-   const {games,error, isLoading}=useGames();
+   const {data,error, isLoading}=useGames();
    const Skeletons = [1,2,3,4,5,6,7,8]; 
   return (
     <>
@@ -19,7 +19,7 @@ export const GameGrid = () => {
       </GameCardContainer>
     )
     )}
-        {games.map((game) => (
+        {data.map((game) => (
           <GameCardContainer> 
             <GameCard key={game.id} game={game}/>
            </GameCardContainer>  
