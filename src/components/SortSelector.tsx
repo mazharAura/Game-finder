@@ -1,16 +1,30 @@
 import { useColorModeValue } from "@chakra-ui/react";
 import { useState } from "react";
 
+interface Props{
+    onSelectSortOrder:(selectedSort: string) => void;
+    sortOrder:string
+}
 
 
-
-export const SortSelector = () => {
+export const SortSelector = ({onSelectSortOrder,sortOrder}:Props) => {
+    const sortOrders =[
+        {value:'',label:'Relevence'},
+        {value:'-added',label:'Date added'},
+        {value:'name',label:'Name'},
+        {value:'-released',label:'Release Date'},
+        {value:'-metacritic',label:'Popularity'},
+        {value:'-rating',label:'Avg Rating'},
+    ]
+    // const {data, error} = useSorts();
     const [open, setOpen] = useState(false);
   // Colors that change with light/dark mode
   const bgColor = useColorModeValue("#fff", "#1A202C"); // light: white, dark: gray.800
   const textColor = useColorModeValue("#000", "#fff"); // light: black, dark: white
   const borderColor = useColorModeValue("#ccc", "#2D3748");
   const hoverBgColor = useColorModeValue("#f0f0f0", "#2A4365");
+
+  const currentSortOrder = sortOrders.find(order => order.value === sortOrder)
 
   return (
     <div style={{ position: "relative", display: "inline-block" }}>
@@ -26,7 +40,7 @@ export const SortSelector = () => {
           color: textColor,
         }}
       >
-        Order by: Relevence ▾
+        Order by:  {currentSortOrder?.label || 'Relevence'}  ▾
       </button>
 
       {open && (
@@ -45,10 +59,10 @@ export const SortSelector = () => {
             zIndex: 1000,
           }}
         >
-          {/* {data && data.length > 0 ? (
-            data.map((platform) => (
+          {sortOrders && sortOrders.length > 0 ? (
+            sortOrders.map((sort) => (
               <li
-                key={platform.id}
+                key={sort.value}
                 style={{
                   padding: "8px 12px",
                   cursor: "pointer",
@@ -62,41 +76,18 @@ export const SortSelector = () => {
                   ((e.target as HTMLLIElement).style.backgroundColor = bgColor)
                 }
                 onClick={() => {
-                  console.log("Selected:", platform.name);
+                  console.log("Selected:", sort.value);
                   setOpen(false);
-                  onSelectPlatform(platform);
+                  onSelectSortOrder(sort.value);
                 }}
               >
-                {platform.name}
+                {sort.label}
               </li>
             ))
           ) : 
           (<li style={{ padding: "8px 12px", color: textColor }}>Loading...</li>)
-          } */}
-          <li style={{
-                  padding: "8px 12px",
-                  cursor: "pointer",
-                  borderBottom: `1px solid ${borderColor}`,
-                  color: textColor,
-                }}>Item 1</li>
-          <li style={{
-                  padding: "8px 12px",
-                  cursor: "pointer",
-                  borderBottom: `1px solid ${borderColor}`,
-                  color: textColor,
-                }}>Item 1</li>
-          <li style={{
-                  padding: "8px 12px",
-                  cursor: "pointer",
-                  borderBottom: `1px solid ${borderColor}`,
-                  color: textColor,
-                }}>Item 3</li>
-          <li style={{
-                  padding: "8px 12px",
-                  cursor: "pointer",
-                  borderBottom: `1px solid ${borderColor}`,
-                  color: textColor,
-                }}>Item 4</li>
+          }
+         
         </ul>
       )}
     </div>

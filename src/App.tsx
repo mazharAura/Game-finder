@@ -8,9 +8,17 @@ import { PlatformSelector } from "./components/PlatformSelector"
 import { Platform } from "./hooks/useGames"
 import SortSelector from "./components/SortSelector"
 
-function App() {
-  const [selectedGenre, setSelectedGennre] = useState<Genre | null>(null);
-  const [selectedPlatform, setSelectedPlatform] = useState<Platform | null>(null);
+export interface GameQuery{
+  genre: Genre | null;
+  platform: Platform | null;
+  sortOrder: string;
+}
+
+function App({genre,platform,sortOrder}:GameQuery) {
+  const [gameQuery, setGameQuery] = useState<GameQuery>({} as GameQuery)
+  // const [selectedGenre, setSelectedGennre] = useState<Genre | null>(null);
+  // const [selectedPlatform, setSelectedPlatform] = useState<Platform | null>(null);
+  // const [selectedSort, setSelectedSort] = useState<String | null>(null);
   return (
    <Grid 
    templateAreas={{
@@ -24,15 +32,15 @@ function App() {
     <GridItem area="nav" ><NavBar/></GridItem>
     <Show above="lg">
     <GridItem area="aside" paddingX={5}>
-      <GenreList slectedGenre={selectedGenre} onSelecteGenre = {(genre)=> setSelectedGennre(genre)}/>
+      <GenreList slectedGenre={gameQuery.genre} onSelecteGenre = {(genre)=> setGameQuery({...gameQuery,genre})}/>
     </GridItem>
     </Show>
     <GridItem area="main">
       <HStack spacing={5} paddingLeft={10}>
-        <PlatformSelector selectedPlatform={selectedPlatform} onSelectPlatform = {(platform)=> setSelectedPlatform(platform)}/>
-        <SortSelector/>
+        <PlatformSelector selectedPlatform={gameQuery.platform} onSelectPlatform = {(platform)=> setGameQuery({...gameQuery, platform})}/>
+        <SortSelector sortOrder={gameQuery.sortOrder} onSelectSortOrder={(sortOrder) => {setGameQuery({...gameQuery, sortOrder})}}/>
       </HStack>
-      <GameGrid  selectedGenre={selectedGenre} selectedPlatform={selectedPlatform}/>
+      <GameGrid  gameQuery={gameQuery}/>
       </GridItem>
    </Grid>
   )
