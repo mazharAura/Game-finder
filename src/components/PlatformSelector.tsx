@@ -1,8 +1,14 @@
 import React, { useState } from "react";
 import { useColorModeValue } from "@chakra-ui/react";
 import usePlatforms from "../hooks/usePlatforms";
+import { Platform } from "../hooks/useGames";
 
-export const PlatformSelector = () => {
+interface Props{
+    onSelectPlatform: (selectedPlatform:Platform) => void;
+    selectedPlatform: Platform | null
+}
+
+export const PlatformSelector = ({onSelectPlatform,selectedPlatform}:Props) => {
   const { data, error } = usePlatforms();
   const [open, setOpen] = useState(false);
 
@@ -28,7 +34,7 @@ export const PlatformSelector = () => {
           color: textColor,
         }}
       >
-        Platforms ▾
+        {selectedPlatform?.name || 'Platforms ▾'}
       </button>
 
       {open && (
@@ -66,6 +72,7 @@ export const PlatformSelector = () => {
                 onClick={() => {
                   console.log("Selected:", platform.name);
                   setOpen(false);
+                  onSelectPlatform(platform);
                 }}
               >
                 {platform.name}
