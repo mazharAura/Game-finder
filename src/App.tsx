@@ -15,10 +15,7 @@ export interface GameQuery{
 }
 
 function App({genre,platform,sortOrder}:GameQuery) {
-  const [gameQuery, setGameQuery] = useState<GameQuery>({} as GameQuery)
-  // const [selectedGenre, setSelectedGennre] = useState<Genre | null>(null);
-  // const [selectedPlatform, setSelectedPlatform] = useState<Platform | null>(null);
-  // const [selectedSort, setSelectedSort] = useState<String | null>(null);
+  const [gameQuery, setGameQuery] = useState<GameQuery>({} as GameQuery);
   return (
    <Grid 
    templateAreas={{
