@@ -20,7 +20,7 @@ function App() {
     <GridItem area="nav" ><NavBar/></GridItem>
     <Show above="lg">
     <GridItem area="aside" paddingX={5}>
-      <GenreList onSelecteGenre = {(genre)=> setSelectedGennre(genre)}/>
+      <GenreList slectedGenre={selectedGenre} onSelecteGenre = {(genre)=> setSelectedGennre(genre)}/>
     </GridItem>
     </Show>
     <GridItem area="main">
