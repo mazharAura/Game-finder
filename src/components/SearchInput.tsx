@@ -1,13 +1,24 @@
 import { Input, InputGroup, InputLeftElement } from '@chakra-ui/react'
-import React from 'react'
-import { BsSearch } from 'react-icons/bs'
+import React, { useRef } from 'react'
+import { BsSearch } from 'react-icons/bs';
 
-export const SearchInput = () => {
+interface Prop{
+    onSearch:(searchText: string) => void;
+}
+
+export const SearchInput = ({onSearch}: Prop) => {
+    const ref = useRef<HTMLInputElement>(null);
   return (
-    <InputGroup>
+    <form onSubmit={(event)=>{
+        event.preventDefault();
+        if(ref.current) onSearch(ref.current.value);
+        
+    }}>
+        <InputGroup>
     <InputLeftElement children={<BsSearch/>}/>
-    <Input borderRadius={20} placeholder='Search games...' variant='filled'/>
+    <Input  ref ={ref} borderRadius={20} placeholder='Search games...' variant='filled'/>
     </InputGroup>
+    </form>
   )
 }
 export default SearchInput;

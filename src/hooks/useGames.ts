@@ -19,6 +19,7 @@ export interface Game {
 }
 
 const useGames = (gameQuery: GameQuery) =>
+  
   useData<Game>(
     "/games",
     {
@@ -26,6 +27,7 @@ const useGames = (gameQuery: GameQuery) =>
         genres: gameQuery.genre?.id,
         platforms: gameQuery.platform?.id,
         ordering: gameQuery.sortOrder,
+        search: gameQuery.searchText
       },
     },
     [gameQuery]
