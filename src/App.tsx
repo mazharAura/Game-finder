@@ -16,9 +16,10 @@ export interface GameQuery{
   searchText: string;
 }
 
-function App({genre,platform,sortOrder,searchText}:GameQuery) {
+function App() {
   const [gameQuery, setGameQuery] = useState<GameQuery>({} as GameQuery);
   return (
+   <>
    <Grid 
    templateAreas={{
     base: `"nav" "main"`,
@@ -47,6 +48,7 @@ function App({genre,platform,sortOrder,searchText}:GameQuery) {
       <GameGrid  gameQuery={gameQuery}/>
       </GridItem>
    </Grid>
+   </>
   )
 }
 
