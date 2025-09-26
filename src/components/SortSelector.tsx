@@ -19,10 +19,10 @@ export const SortSelector = ({onSelectSortOrder,sortOrder}:Props) => {
     // const {data, error} = useSorts();
     const [open, setOpen] = useState(false);
   // Colors that change with light/dark mode
-  const bgColor = useColorModeValue("#fff", "#1A202C"); // light: white, dark: gray.800
-  const textColor = useColorModeValue("#000", "#fff"); // light: black, dark: white
-  const borderColor = useColorModeValue("#ccc", "#2D3748");
-  const hoverBgColor = useColorModeValue("#f0f0f0", "#2A4365");
+    const bgColor = useColorModeValue("#fff", "#111"); // light: white, dark: gray.800
+    const textColor = useColorModeValue("#000", "#fff"); // light: black, dark: white
+    const borderColor = useColorModeValue("#ccc", "#ccc");
+    const hoverBgColor = useColorModeValue("#f0f0f0", "#6c6c6c");
 
   const currentSortOrder = sortOrders.find(order => order.value === sortOrder)
 
