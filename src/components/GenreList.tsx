@@ -10,7 +10,16 @@ interface Props{
 export const GenreList = ({onSelecteGenre, slectedGenre}: Props) => {
     const {data, error,isLoading}= useGenres();
     const Skeletons = [1,2,3,4,5,6,7,8,9,10,11,12]; 
-    if(isLoading) return Skeletons.map((s)=> <GenresListSkleton key={s}/>);
+    if (isLoading) {
+  return (
+    <>
+      {Skeletons.map((s) => (
+        <GenresListSkleton key={s} />
+      ))}
+    </>
+  );
+}
+
     if(error) return null;
   return (
     <>
